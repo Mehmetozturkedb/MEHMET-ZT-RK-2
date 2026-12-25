@@ -148,7 +148,6 @@ ABS_BLOCK = """
       }
 """
 
-# TRT yapımı tüm diziler için genelleştirilmiş YouTube arama fonksiyonu
 NEW_TRT1_FUNC = """
 function trt1Episode(title, episodeNum) {
   return __async(this, null, function* () {
@@ -213,10 +212,10 @@ def apply_anthology_patch():
 
     start_idx = js.find("function trt1Episode(")
     if start_idx != -1:
-        next_func = js.find("\\nfunction ", start_idx + 1)
+        next_func = js.find("function ", start_idx + 1)
         if next_func == -1:
             next_func = len(js)
-        js = js[:start_idx] + NEW_TRT1_FUNC.strip() + "\\n\\n" + js[next_func:]
+        js = js[:start_idx] + NEW_TRT1_FUNC.strip() + "\n\n" + js[next_func:]
         print("[PATCH] trt1Episode fonksiyonu güncellendi (genel).")
     else:
         print("[WARN] trt1Episode fonksiyonu bulunamadı.", file=sys.stderr)
