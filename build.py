@@ -21,7 +21,6 @@ HINDI_KEYWORDS = ["hindi", "bollywood", "hint"]
 TR_KEYWORDS = ["türk", "turk", "turkce", "türkçe", "tr dublaj", "tr altyazi", "tr sub", "dublaj", "altyazı", "altyazi"]
 NON_TR_LANG_PREFIXES = ("hi", "fr", "de", "es", "pt", "ru", "ar", "ja", "ko", "zh")
 
-# BigBull'un yanlış çalışan trt1 sağlayıcısını ele (anthology_diziler içindeki yamalı trt1Episode kullanılacak)
 EXCLUDED_IDS = {"trt1"}
 
 PATCH_PROVIDER_ID = "anthology_diziler"
@@ -149,7 +148,7 @@ ABS_BLOCK = """
       }
 """
 
-# trt1Episode fonksiyonunu daha sıkı YouTube aramasıyla değiştirir
+# TRT yapımı tüm diziler için genelleştirilmiş YouTube arama fonksiyonu
 NEW_TRT1_FUNC = """
 function trt1Episode(title, episodeNum) {
   return __async(this, null, function* () {
@@ -197,7 +196,6 @@ def apply_anthology_patch():
         print("[WARN] anthology_diziler.js indirilemedi.", file=sys.stderr)
         return False
 
-    # 1) nowEpisodePage ve diğer kanal çağrılarını absEpisode ile değiştir
     js = js.replace("var one = yield nowEpisodePage(showSlug, episode);", "var one = yield nowEpisodePage(showSlug, absEpisode);")
     js = js.replace("var alt = yield nowEpisodePage(showSlug, episode + (season - 1) * 30);", "var alt = yield nowEpisodePage(showSlug, absEpisode + 30);")
     js = js.replace("showEpisodePage(showSlug, season, episode)", "showEpisodePage(showSlug, season, absEpisode)")
@@ -207,24 +205,19 @@ def apply_anthology_patch():
     js = js.replace("trt1Episode(title, episode)", "trt1Episode(title, absEpisode)")
     js = js.replace("tv2Episode(showSlug, episode, season)", "tv2Episode(showSlug, absEpisode, season)")
 
-    # 2) absEpisode hesaplama bloğunu showSlug satırından sonra ekle
     anchor = "var showSlug = slugs[0];"
     if anchor not in js:
         print("[WARN] showSlug satırı bulunamadı.", file=sys.stderr)
         return False
     js = js.replace(anchor, anchor + ABS_BLOCK, 1)
 
-    # 3) trt1Episode fonksiyonunu tamamen değiştir
-    func_pattern = re.compile(r"function\s+trt1Episode\s*\([^)]*\)\s*\{.*?\n\s*\}\s*\n\s*function", re.DOTALL)
-    # Yukarıdaki regex fonksiyonun tamamını yakalayamayabilir; alternatif olarak başlangıç/bitiş bul
     start_idx = js.find("function trt1Episode(")
     if start_idx != -1:
-        # Fonksiyonun kapanışını bul: bir sonraki "function " tanımına kadar
-        next_func = js.find("\nfunction ", start_idx + 1)
+        next_func = js.find("\\nfunction ", start_idx + 1)
         if next_func == -1:
             next_func = len(js)
-        js = js[:start_idx] + NEW_TRT1_FUNC.strip() + "\n\n" + js[next_func:]
-        print("[PATCH] trt1Episode fonksiyonu güncellendi.")
+        js = js[:start_idx] + NEW_TRT1_FUNC.strip() + "\\n\\n" + js[next_func:]
+        print("[PATCH] trt1Episode fonksiyonu güncellendi (genel).")
     else:
         print("[WARN] trt1Episode fonksiyonu bulunamadı.", file=sys.stderr)
 
