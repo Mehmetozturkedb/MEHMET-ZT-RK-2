@@ -1143,6 +1143,7 @@ function getStreams(_0) {
         if (String(tmdbId) === "42815" || String(tmdbId) === "tt0268868") {
           if (season === 2) absEpisode = episode + 39;
           else if (season === 3) absEpisode = episode + 70;
+          title = "Yedi Numara";
         } else {
           try {
             var offset = 0;
