@@ -21,18 +21,12 @@ HINDI_KEYWORDS = ["hindi", "bollywood", "hint"]
 TR_KEYWORDS = ["türk", "turk", "turkce", "türkçe", "tr dublaj", "tr altyazi", "tr sub", "dublaj", "altyazı", "altyazi"]
 NON_TR_LANG_PREFIXES = ("hi", "fr", "de", "es", "pt", "ru", "ar", "ja", "ko", "zh")
 
-PATCH_PROVIDERS = {
-    "anthology_diziler": {
-        "source_url": "https://falsisdev.github.io/anthology/providers/anthology_diziler.js",
-        "local_path": "providers/anthology_diziler.js",
-        "type": "anthology",
-    },
-    "trt1": {
-        "source_url": "https://raw.githubusercontent.com/F0Rextasy/bigbullapp-cs/master/nuvio/providers/trt1.js",
-        "local_path": "providers/trt1.js",
-        "type": "generic",
-    },
-}
+# BigBull'un yanlış çalışan trt1 sağlayıcısını ele (anthology_diziler içindeki yamalı trt1Episode kullanılacak)
+EXCLUDED_IDS = {"trt1"}
+
+PATCH_PROVIDER_ID = "anthology_diziler"
+PATCH_SOURCE_URL = "https://falsisdev.github.io/anthology/providers/anthology_diziler.js"
+PATCH_LOCAL_PATH = "providers/anthology_diziler.js"
 
 def download_text(url, timeout=30):
     try:
@@ -93,6 +87,9 @@ def is_non_turkish(scraper):
     return False
 
 def should_keep(scraper):
+    sid = turkish_lower(str(scraper.get("id", "")))
+    if sid in EXCLUDED_IDS:
+        return False
     if is_anime(scraper):
         return False
     if is_hindi_only(scraper):
@@ -152,14 +149,55 @@ ABS_BLOCK = """
       }
 """
 
+# trt1Episode fonksiyonunu daha sıkı YouTube aramasıyla değiştirir
+NEW_TRT1_FUNC = """
+function trt1Episode(title, episodeNum) {
+  return __async(this, null, function* () {
+    try {
+      var queries = [
+        title + " " + episodeNum + ". Bölüm",
+        title + " " + episodeNum + ".Bölüm",
+        title + " " + episodeNum + " Bölüm",
+        title + " Bölüm " + episodeNum,
+        title + " " + episodeNum
+      ];
+      var titleFold = cleanTitle(title);
+      var epBoundary = new RegExp("(?:^|[^0-9])" + parseInt(episodeNum, 10) + "(?:[^0-9]|$)");
+      var seen = {};
+      for (var q = 0; q < queries.length; q++) {
+        var html = yield fetchText("https://www.youtube.com/results?search_query=" + encodeURIComponent(queries[q]), { "User-Agent": HEADERS["User-Agent"] }, 1e4);
+        if (!html) continue;
+        var ids = [];
+        var re = /"videoId":"([a-zA-Z0-9_-]{11})"/g;
+        var m;
+        while ((m = re.exec(html)) !== null && ids.length < 8) ids.push(m[1]);
+        for (var i = 0; i < ids.length; i++) {
+          if (seen[ids[i]]) continue;
+          seen[ids[i]] = true;
+          var st = yield resolveYouTubeMp4(ids[i]);
+          if (!st) continue;
+          if (st.durationSec > 0 && st.durationSec < 900) continue;
+          var vtFold = cleanTitle(st.videoTitle || "");
+          if (/fragman|teaser|on izleme|tanitim|jenerik/.test(vtFold)) continue;
+          if (vtFold.indexOf(titleFold) !== -1 && epBoundary.test(vtFold)) {
+            return [mkStream(st.url, "TRT1 | " + title + " EP" + episodeNum + " (YouTube)", st.format, st.isHls, st.quality || "1080p", st.headers)];
+          }
+        }
+      }
+    } catch (e) {}
+    return null;
+  });
+}
+"""
+
 def apply_anthology_patch():
-    cfg = PATCH_PROVIDERS["anthology_diziler"]
-    print(f"[PATCH] indiriliyor: {cfg['source_url']}")
-    js = download_text(cfg["source_url"], timeout=60)
+    print(f"[PATCH] indiriliyor: {PATCH_SOURCE_URL}")
+    js = download_text(PATCH_SOURCE_URL, timeout=60)
     if not js:
         print("[WARN] anthology_diziler.js indirilemedi.", file=sys.stderr)
         return False
 
+    # 1) nowEpisodePage ve diğer kanal çağrılarını absEpisode ile değiştir
     js = js.replace("var one = yield nowEpisodePage(showSlug, episode);", "var one = yield nowEpisodePage(showSlug, absEpisode);")
     js = js.replace("var alt = yield nowEpisodePage(showSlug, episode + (season - 1) * 30);", "var alt = yield nowEpisodePage(showSlug, absEpisode + 30);")
     js = js.replace("showEpisodePage(showSlug, season, episode)", "showEpisodePage(showSlug, season, absEpisode)")
@@ -169,52 +207,31 @@ def apply_anthology_patch():
     js = js.replace("trt1Episode(title, episode)", "trt1Episode(title, absEpisode)")
     js = js.replace("tv2Episode(showSlug, episode, season)", "tv2Episode(showSlug, absEpisode, season)")
 
+    # 2) absEpisode hesaplama bloğunu showSlug satırından sonra ekle
     anchor = "var showSlug = slugs[0];"
     if anchor not in js:
         print("[WARN] showSlug satırı bulunamadı.", file=sys.stderr)
         return False
     js = js.replace(anchor, anchor + ABS_BLOCK, 1)
 
-    os.makedirs("providers", exist_ok=True)
-    with open(cfg["local_path"], "w", encoding="utf-8") as f:
-        f.write(js)
-    print(f"[PATCH] yazıldı: {cfg['local_path']} ({len(js)} karakter)")
-    return True
-
-def apply_generic_patch(provider_id):
-    """BigBull tarzı sağlayıcılar için genel absEpisode yaması."""
-    cfg = PATCH_PROVIDERS[provider_id]
-    print(f"[PATCH] indiriliyor: {cfg['source_url']}")
-    js = download_text(cfg["source_url"], timeout=60)
-    if not js:
-        print(f"[WARN] {provider_id}.js indirilemedi.", file=sys.stderr)
-        return False
-
-    # episode'u parametre olarak alan fonksiyon imzalarını bul ve absEpisode hesapla
-    # getStreams fonksiyonu içinde episode tanımı varsa hemen altına absEpisode ekle
-    episode_pattern = re.compile(r"(var\s+episode\s*=\s*parseInt\([^;]+;)")
-    if not episode_pattern.search(js):
-        # Alternatif: episode = Number(...) veya episode = ...
-        episode_pattern = re.compile(r"(var\s+episode\s*=\s*[^;\n]+;)")
-    if not episode_pattern.search(js):
-        print(f"[WARN] {provider_id}.js içinde episode tanımı bulunamadı, yama atlandı.", file=sys.stderr)
-        return False
-
-    abs_simple = ABS_BLOCK
-    js = episode_pattern.sub(lambda m: m.group(1) + abs_simple, js, count=1)
-
-    # episode değişkeni geçen yaygın çağrıları absEpisode'a çevir
-    js = re.sub(r"\bepisode\b(?!\w)", "absEpisode", js)
-    # absEpisode = episode satırını düzelt (sonsuz döngü olmasın)
-    js = js.replace("var absEpisode = absEpisode;", "var absEpisode = episode;")
-    js = js.replace("absEpisode = absEpisode;", "absEpisode = episode;")
-    # absEpisode hesaplama bloğu içindeki orijinal episode referanslarını geri al
-    # (ABS_BLOCK zaten doğru: "absEpisode = episode + 39" gibi)
+    # 3) trt1Episode fonksiyonunu tamamen değiştir
+    func_pattern = re.compile(r"function\s+trt1Episode\s*\([^)]*\)\s*\{.*?\n\s*\}\s*\n\s*function", re.DOTALL)
+    # Yukarıdaki regex fonksiyonun tamamını yakalayamayabilir; alternatif olarak başlangıç/bitiş bul
+    start_idx = js.find("function trt1Episode(")
+    if start_idx != -1:
+        # Fonksiyonun kapanışını bul: bir sonraki "function " tanımına kadar
+        next_func = js.find("\nfunction ", start_idx + 1)
+        if next_func == -1:
+            next_func = len(js)
+        js = js[:start_idx] + NEW_TRT1_FUNC.strip() + "\n\n" + js[next_func:]
+        print("[PATCH] trt1Episode fonksiyonu güncellendi.")
+    else:
+        print("[WARN] trt1Episode fonksiyonu bulunamadı.", file=sys.stderr)
 
     os.makedirs("providers", exist_ok=True)
-    with open(cfg["local_path"], "w", encoding="utf-8") as f:
+    with open(PATCH_LOCAL_PATH, "w", encoding="utf-8") as f:
         f.write(js)
-    print(f"[PATCH] yazıldı: {cfg['local_path']} ({len(js)} karakter)")
+    print(f"[PATCH] yazıldı: {PATCH_LOCAL_PATH} ({len(js)} karakter)")
     return True
 
 def build_manifest():
@@ -298,19 +315,14 @@ def build_manifest():
 
 if __name__ == "__main__":
     try:
-        patch_results = {}
-        patch_results["anthology_diziler"] = apply_anthology_patch()
-        patch_results["trt1"] = apply_generic_patch("trt1")
-
+        patch_ok = apply_anthology_patch()
         m = build_manifest()
 
-        for pid, ok in patch_results.items():
-            if ok:
-                local_path = PATCH_PROVIDERS[pid]["local_path"]
-                for s in m["scrapers"]:
-                    if turkish_lower(str(s.get("id", ""))) == turkish_lower(pid):
-                        s["filename"] = local_path
-                        print(f"[OVERRIDE] {s.get('name')} -> {local_path}")
+        if patch_ok:
+            for s in m["scrapers"]:
+                if turkish_lower(str(s.get("id", ""))) == PATCH_PROVIDER_ID:
+                    s["filename"] = PATCH_LOCAL_PATH
+                    print(f"[OVERRIDE] {s.get('name')} -> {PATCH_LOCAL_PATH}")
 
         with open("manifest.json", "w", encoding="utf-8") as f:
             json.dump(m, f, ensure_ascii=False, indent=2)
