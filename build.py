@@ -189,7 +189,7 @@ def build_manifest():
     final_scrapers.sort(key=lambda x: turkish_sort_key(x.get("name", "")))
 
     return {
-        "name": "Combined Nuvio Repository (TR)",
+        "name": "MEHMET ÖZTÜRK 2",
         "version": "1.0.0",
         "author": "Mehmetozturkedb",
         "description": "Türkçe film/dizi sağlayıcıları birleştirilmiş Nuvio deposu. Anime ve Türkçe olmayan içerikler hariç.",
