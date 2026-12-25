@@ -1151,7 +1151,7 @@ function getStreams(_0) {
           } catch (e) {}
         }
       }
-    
+
       if (!canal || canal === "now") {
         var one = yield nowEpisodePage(showSlug, absEpisode);
         if (one) all.push(one);

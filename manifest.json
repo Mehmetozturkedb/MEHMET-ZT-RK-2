@@ -276,6 +276,26 @@
       ]
     },
     {
+      "id": "atv",
+      "name": "ATV",
+      "description": "Güncel ve klasik ATV dizileri.",
+      "version": "1.0.27",
+      "author": "bigbull",
+      "supportedTypes": [
+        "tv"
+      ],
+      "filename": "https://raw.githubusercontent.com/F0Rextasy/bigbullapp-cs/master/nuvio/providers/atv.js",
+      "enabled": true,
+      "formats": [
+        "mp4",
+        "m3u8"
+      ],
+      "logo": "https://bigbullapp.github.io/assets/logo.png",
+      "contentLanguage": [
+        "tr"
+      ]
+    },
+    {
       "id": "belgeselx",
       "name": "BelgeselX",
       "description": "Türkçe belgesel arşivi.",
@@ -385,6 +405,26 @@
         "tv"
       ],
       "filename": "https://raw.githubusercontent.com/F0Rextasy/bigbullapp-cs/master/nuvio/providers/canlidizi.js",
+      "enabled": true,
+      "formats": [
+        "m3u8"
+      ],
+      "logo": "https://bigbullapp.github.io/assets/logo.png",
+      "contentLanguage": [
+        "tr"
+      ]
+    },
+    {
+      "id": "canlitv-spor",
+      "name": "CanliTV Spor",
+      "description": "Canlı spor ve TV yayınları.",
+      "version": "1.0.12",
+      "author": "bigbull",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "filename": "https://raw.githubusercontent.com/F0Rextasy/bigbullapp-cs/master/nuvio/providers/canlitv-spor.js",
       "enabled": true,
       "formats": [
         "m3u8"
@@ -1346,6 +1386,25 @@
         "tr"
       ],
       "supportsExternalPlayer": true
+    },
+    {
+      "id": "dmax",
+      "name": "DMAX",
+      "description": "DMAX belgesel ve program arşivi.",
+      "version": "1.0.37",
+      "author": "bigbull",
+      "supportedTypes": [
+        "tv"
+      ],
+      "filename": "https://raw.githubusercontent.com/F0Rextasy/bigbullapp-cs/master/nuvio/providers/dmax.js",
+      "enabled": true,
+      "formats": [
+        "m3u8"
+      ],
+      "logo": "https://bigbullapp.github.io/assets/logo.png",
+      "contentLanguage": [
+        "tr"
+      ]
     },
     {
       "id": "dramadizilerim",
@@ -2348,6 +2407,25 @@
       ]
     },
     {
+      "id": "kanald",
+      "name": "KanalD",
+      "description": "Kanal D dizi ve program arşivi.",
+      "version": "1.0.27",
+      "author": "bigbull",
+      "supportedTypes": [
+        "tv"
+      ],
+      "filename": "https://raw.githubusercontent.com/F0Rextasy/bigbullapp-cs/master/nuvio/providers/kanald.js",
+      "enabled": true,
+      "formats": [
+        "m3u8"
+      ],
+      "logo": "https://bigbullapp.github.io/assets/logo.png",
+      "contentLanguage": [
+        "tr"
+      ]
+    },
+    {
       "id": "kmmovies",
       "name": "KMMovies",
       "version": "1.3.2",
@@ -2988,6 +3066,26 @@
       "supportsExternalPlayer": false
     },
     {
+      "id": "nowtv",
+      "name": "NowTV",
+      "description": "NOW dizi, program ve film arşivi.",
+      "version": "1.0.27",
+      "author": "bigbull",
+      "supportedTypes": [
+        "tv",
+        "movie"
+      ],
+      "filename": "https://raw.githubusercontent.com/F0Rextasy/bigbullapp-cs/master/nuvio/providers/nowtv.js",
+      "enabled": true,
+      "formats": [
+        "m3u8"
+      ],
+      "logo": "https://bigbullapp.github.io/assets/logo.png",
+      "contentLanguage": [
+        "tr"
+      ]
+    },
+    {
       "id": "nuvio-tr-hd",
       "name": "Nuvio TR HD",
       "version": "2.0.9",
@@ -3456,6 +3554,26 @@
       ]
     },
     {
+      "id": "showtv",
+      "name": "ShowTV",
+      "description": "Show TV dizi ve program arşivi.",
+      "version": "1.0.27",
+      "author": "bigbull",
+      "supportedTypes": [
+        "tv"
+      ],
+      "filename": "https://raw.githubusercontent.com/F0Rextasy/bigbullapp-cs/master/nuvio/providers/showtv.js",
+      "enabled": true,
+      "formats": [
+        "m3u8",
+        "mp4"
+      ],
+      "logo": "https://bigbullapp.github.io/assets/logo.png",
+      "contentLanguage": [
+        "tr"
+      ]
+    },
+    {
       "id": "sinecini",
       "name": "Sinecini",
       "description": "Türkçe dublaj ve altyazılı film ve dizi arşivi.",
@@ -3596,6 +3714,25 @@
       "disabledPlatforms": []
     },
     {
+      "id": "startv",
+      "name": "StarTV",
+      "description": "Star TV dizi ve program arşivi.",
+      "version": "1.0.28",
+      "author": "bigbull",
+      "supportedTypes": [
+        "tv"
+      ],
+      "filename": "https://raw.githubusercontent.com/F0Rextasy/bigbullapp-cs/master/nuvio/providers/startv.js",
+      "enabled": true,
+      "formats": [
+        "m3u8"
+      ],
+      "logo": "https://bigbullapp.github.io/assets/logo.png",
+      "contentLanguage": [
+        "tr"
+      ]
+    },
+    {
       "id": "streamingunity",
       "name": "StreamingUnity",
       "description": "Film ve dizi arşivi (İngilizce arayüz, Türkçe altyazı destekli).",
@@ -3684,6 +3821,25 @@
         "meta",
         "stream"
       ],
+      "contentLanguage": [
+        "tr"
+      ]
+    },
+    {
+      "id": "trt1",
+      "name": "TRT1",
+      "description": "TRT 1 dizi arşivi.",
+      "version": "1.0.27",
+      "author": "bigbull",
+      "supportedTypes": [
+        "tv"
+      ],
+      "filename": "https://raw.githubusercontent.com/F0Rextasy/bigbullapp-cs/master/nuvio/providers/trt1.js",
+      "enabled": true,
+      "formats": [
+        "m3u8"
+      ],
+      "logo": "https://bigbullapp.github.io/assets/logo.png",
       "contentLanguage": [
         "tr"
       ]
@@ -3811,6 +3967,26 @@
         "stream"
       ],
       "supportsExternalPlayer": true
+    },
+    {
+      "id": "tv2",
+      "name": "TV2",
+      "description": "TV2 dizi ve film arşivi.",
+      "version": "1.0.27",
+      "author": "bigbull",
+      "supportedTypes": [
+        "tv",
+        "movie"
+      ],
+      "filename": "https://raw.githubusercontent.com/F0Rextasy/bigbullapp-cs/master/nuvio/providers/tv2.js",
+      "enabled": true,
+      "formats": [
+        "m3u8"
+      ],
+      "logo": "https://bigbullapp.github.io/assets/logo.png",
+      "contentLanguage": [
+        "tr"
+      ]
     },
     {
       "id": "tv8",
