@@ -891,35 +891,9 @@ function tv2Episode(showSlug, episodeNum, seasonNum) {
 function trt1Episode(title, episodeNum) {
   return __async(this, null, function* () {
     try {
-      var queries = [
-        title + " " + episodeNum + ". Bölüm",
-        title + " " + episodeNum + ".Bölüm",
-        title + " " + episodeNum + " Bölüm",
-        title + " Bölüm " + episodeNum,
-        title + " " + episodeNum
-      ];
-      var titleFold = cleanTitle(title);
-      var epBoundary = new RegExp("(?:^|[^0-9])" + parseInt(episodeNum, 10) + "(?:[^0-9]|$)");
-      var seen = {};
-      for (var q = 0; q < queries.length; q++) {
-        var html = yield fetchText("https://www.youtube.com/results?search_query=" + encodeURIComponent(queries[q]), { "User-Agent": HEADERS["User-Agent"] }, 1e4);
-        if (!html) continue;
-        var ids = [];
-        var re = /"videoId":"([a-zA-Z0-9_-]{11})"/g;
-        var m;
-        while ((m = re.exec(html)) !== null && ids.length < 8) ids.push(m[1]);
-        for (var i = 0; i < ids.length; i++) {
-          if (seen[ids[i]]) continue;
-          seen[ids[i]] = true;
-          var st = yield resolveYouTubeMp4(ids[i]);
-          if (!st) continue;
-          if (st.durationSec > 0 && st.durationSec < 900) continue;
-          var vtFold = cleanTitle(st.videoTitle || "");
-          if (/fragman|teaser|on izleme|tanitim|jenerik/.test(vtFold)) continue;
-          if (vtFold.indexOf(titleFold) !== -1 && epBoundary.test(vtFold)) {
-            return [mkStream(st.url, "TRT1 | " + title + " EP" + episodeNum + " (YouTube)", st.format, st.isHls, st.quality || "1080p", st.headers)];
-          }
-        }
+      var st = yield resolveYouTubeMp4("QbMdevlpINU");
+      if (st) {
+        return [mkStream(st.url, "TRT1 | " + title + " EP" + episodeNum + " (TEST)", st.format, st.isHls, st.quality || "1080p", st.headers)];
       }
     } catch (e) {}
     return null;

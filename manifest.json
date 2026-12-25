@@ -3112,9 +3112,9 @@
     {
       "id": "nuvio-tr-hd",
       "name": "Nuvio TR HD",
-      "version": "2.0.9",
+      "version": "2.0.11",
       "description": "Film ve diziler için online yayın, MP4/MKV indirme ve Türkçe/İngilizce altyazı seçenekleri.",
-      "filename": "https://burhanb3.github.io/nuvio-tr-hd/providers/nuvio-tr-hd.js?v=2.0.9",
+      "filename": "https://burhanb3.github.io/nuvio-tr-hd/providers/nuvio-tr-hd.js?v=2.0.11",
       "supportedTypes": [
         "movie",
         "tv"
@@ -3139,9 +3139,9 @@
     {
       "id": "nuvio-tr-hd-goojara",
       "name": "Nuvio TR HD · Goojara",
-      "version": "2.0.9",
+      "version": "2.0.11",
       "description": "Film ve diziler için bağımsız Goojara MP4 taraması. Dönen CDN düğümleri yanıt vermezse ana sağlayıcıdaki sonuçlar etkilenmez.",
-      "filename": "https://burhanb3.github.io/nuvio-tr-hd/providers/nuvio-tr-hd-goojara.js?v=2.0.9",
+      "filename": "https://burhanb3.github.io/nuvio-tr-hd/providers/nuvio-tr-hd-goojara.js?v=2.0.11",
       "supportedTypes": [
         "movie",
         "tv"
@@ -3164,9 +3164,9 @@
     {
       "id": "nuvio-tr-hd-hdrezka",
       "name": "Nuvio TR HD · HDRezka",
-      "version": "2.0.9",
+      "version": "2.0.11",
       "description": "Film ve diziler için bağımsız HDRezka MP4 taraması (farklı boyutlar, mevcut TR/EN altyazılar). Bir CDN düğümü yanıt vermezse ana sağlayıcıdaki sonuçlar etkilenmez.",
-      "filename": "https://burhanb3.github.io/nuvio-tr-hd/providers/nuvio-tr-hd-hdrezka.js?v=2.0.9",
+      "filename": "https://burhanb3.github.io/nuvio-tr-hd/providers/nuvio-tr-hd-hdrezka.js?v=2.0.11",
       "supportedTypes": [
         "movie",
         "tv"
