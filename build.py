@@ -21,7 +21,8 @@ HINDI_KEYWORDS = ["hindi", "bollywood", "hint"]
 TR_KEYWORDS = ["türk", "turk", "turkce", "türkçe", "tr dublaj", "tr altyazi", "tr sub", "dublaj", "altyazı", "altyazi"]
 NON_TR_LANG_PREFIXES = ("hi", "fr", "de", "es", "pt", "ru", "ar", "ja", "ko", "zh")
 
-EXCLUDED_IDS = {"trt1"}
+# SinemaCX ve TRT1 (BigBull) elendi
+EXCLUDED_IDS = {"trt1", "sinemacx", "sinemacx_2"}
 
 PATCH_PROVIDER_ID = "anthology_diziler"
 PATCH_SOURCE_URL = "https://falsisdev.github.io/anthology/providers/anthology_diziler.js"
@@ -149,14 +150,39 @@ ABS_BLOCK = """
       }
 """
 
-# Sabit video ID testi (Yedi Numara 43. Bölüm)
 NEW_TRT1_FUNC = """
 function trt1Episode(title, episodeNum) {
   return __async(this, null, function* () {
     try {
-      var st = yield resolveYouTubeMp4("QbMdevlpINU");
-      if (st) {
-        return [mkStream(st.url, "TRT1 | " + title + " EP" + episodeNum + " (TEST)", st.format, st.isHls, st.quality || "1080p", st.headers)];
+      var queries = [
+        title + " " + episodeNum + ". Bölüm",
+        title + " " + episodeNum + ".Bölüm",
+        title + " " + episodeNum + " Bölüm",
+        title + " Bölüm " + episodeNum,
+        title + " " + episodeNum
+      ];
+      var titleFold = cleanTitle(title);
+      var epBoundary = new RegExp("(?:^|[^0-9])" + parseInt(episodeNum, 10) + "(?:[^0-9]|$)");
+      var seen = {};
+      for (var q = 0; q < queries.length; q++) {
+        var html = yield fetchText("https://www.youtube.com/results?search_query=" + encodeURIComponent(queries[q]), { "User-Agent": HEADERS["User-Agent"] }, 1e4);
+        if (!html) continue;
+        var ids = [];
+        var re = /"videoId":"([a-zA-Z0-9_-]{11})"/g;
+        var m;
+        while ((m = re.exec(html)) !== null && ids.length < 8) ids.push(m[1]);
+        for (var i = 0; i < ids.length; i++) {
+          if (seen[ids[i]]) continue;
+          seen[ids[i]] = true;
+          var st = yield resolveYouTubeMp4(ids[i]);
+          if (!st) continue;
+          if (st.durationSec > 0 && st.durationSec < 900) continue;
+          var vtFold = cleanTitle(st.videoTitle || "");
+          if (/fragman|teaser|on izleme|tanitim|jenerik/.test(vtFold)) continue;
+          if (vtFold.indexOf(titleFold) !== -1 && epBoundary.test(vtFold)) {
+            return [mkStream(st.url, "TRT1 | " + title + " EP" + episodeNum + " (YouTube)", st.format, st.isHls, st.quality || "1080p", st.headers)];
+          }
+        }
       }
     } catch (e) {}
     return null;
@@ -192,7 +218,7 @@ def apply_anthology_patch():
         if next_func == -1:
             next_func = len(js)
         js = js[:start_idx] + NEW_TRT1_FUNC.strip() + "\n\n" + js[next_func:]
-        print("[PATCH] trt1Episode fonksiyonu güncellendi (SABİT TEST VİDEOSU).")
+        print("[PATCH] trt1Episode fonksiyonu güncellendi (YouTube araması).")
     else:
         print("[WARN] trt1Episode fonksiyonu bulunamadı.", file=sys.stderr)
 
