@@ -1054,14 +1054,14 @@
       "id": "dizilife",
       "name": "DiziLife",
       "description": "Türkçe dublaj ve altyazılı film ve dizi arşivi.",
-      "version": "1.0.32",
+      "version": "1.0.33",
       "author": "bigbull",
       "supportedTypes": [
         "tv",
         "movie"
       ],
       "filename": "https://raw.githubusercontent.com/F0Rextasy/bigbullapp-cs/master/nuvio/providers/dizilife.js",
-      "enabled": true,
+      "enabled": false,
       "formats": [
         "m3u8"
       ],
@@ -3821,25 +3821,6 @@
         "meta",
         "stream"
       ],
-      "contentLanguage": [
-        "tr"
-      ]
-    },
-    {
-      "id": "trt1",
-      "name": "TRT1",
-      "description": "TRT 1 dizi arşivi.",
-      "version": "1.0.27",
-      "author": "bigbull",
-      "supportedTypes": [
-        "tv"
-      ],
-      "filename": "https://raw.githubusercontent.com/F0Rextasy/bigbullapp-cs/master/nuvio/providers/trt1.js",
-      "enabled": true,
-      "formats": [
-        "m3u8"
-      ],
-      "logo": "https://bigbullapp.github.io/assets/logo.png",
       "contentLanguage": [
         "tr"
       ]
