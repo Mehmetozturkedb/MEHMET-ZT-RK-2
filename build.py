@@ -19,10 +19,19 @@ MANIFEST_URLS = [
     "https://raw.githubusercontent.com/Wekmed/nuvio/refs/heads/main/manifest.json",
 ]
 
+# ============================================================
+# FİLTRE KURALLARI
+# ============================================================
 ANIME_KEYWORDS = ["anime", "manga", "tranime", "animecix", "animepahe", "animekai", "anisalt"]
 HINDI_KEYWORDS = ["hindi", "bollywood", "hint"]
 TR_KEYWORDS = ["türk", "turk", "turkce", "türkçe", "tr dublaj", "tr altyazi", "tr sub", "dublaj", "altyazı", "altyazi"]
 NON_TR_LANG_PREFIXES = ("hi", "fr", "de", "es", "pt", "ru", "ar", "ja", "ko", "zh")
+
+# BigBull'un kanal bazlı sağlayıcıları (anthology_diziler zaten yamalı çekiyor)
+EXCLUDED_IDS = {
+    "trt1", "atv", "showtv", "startv", "nowtv", "kanald", "dmax",
+    "canlitv-spor", "tv2", "trt", "star",
+}
 
 PATCH_PROVIDER_ID = "anthology_diziler"
 PATCH_SOURCE_URL = "https://falsisdev.github.io/anthology/providers/anthology_diziler.js"
@@ -87,6 +96,9 @@ def is_non_turkish(scraper):
     return False
 
 def should_keep(scraper):
+    sid = turkish_lower(str(scraper.get("id", "")))
+    if sid in EXCLUDED_IDS:
+        return False
     if is_anime(scraper):
         return False
     if is_hindi_only(scraper):
