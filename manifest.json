@@ -88,7 +88,7 @@
         "movie",
         "tv"
       ],
-      "filename": "https://falsisdev.github.io/anthology/providers/anthology_diziler.js",
+      "filename": "providers/anthology_diziler.js",
       "formats": [
         "hls",
         "m3u8"
