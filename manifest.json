@@ -176,14 +176,14 @@
       "id": "asyafanatikleri",
       "name": "AsyaFanatikleri",
       "description": "Türkçe altyazılı Kore ve Asya dizi ve film arşivi.",
-      "version": "1.0.34",
+      "version": "1.0.35",
       "author": "bigbull",
       "supportedTypes": [
         "tv",
         "movie"
       ],
       "filename": "https://raw.githubusercontent.com/F0Rextasy/bigbullapp-cs/master/nuvio/providers/asyafanatikleri.js",
-      "enabled": true,
+      "enabled": false,
       "formats": [
         "m3u8",
         "mp4"
@@ -2388,7 +2388,7 @@
     {
       "id": "justbox",
       "name": "JustBox",
-      "version": "1.7.0",
+      "version": "1.7.1",
       "author": "Eclipsia",
       "description": "MovieBox altyapısı; film ve dizi, 2160p'ye kadar, çoklu ses ve altyazı",
       "filename": "https://raw.githubusercontent.com/justemir84/nuvio-dexter-plugin/main/providers/justbox.js",
@@ -2412,7 +2412,7 @@
     {
       "id": "justnet",
       "name": "JustNet",
-      "version": "1.0.4",
+      "version": "1.0.5",
       "description": "NetMirror  TMDB ID ile film ve dizi akışları (720p+), çoklu dilde ses varyantları ve kaynakta varsa altyazılar",
       "filename": "https://raw.githubusercontent.com/justemir84/nuvio-dexter-plugin/main/providers/justnet.js",
       "supportedTypes": [
@@ -2667,14 +2667,14 @@
       "id": "liderfilm",
       "name": "LiderFilm [2]",
       "description": "Türkçe dublaj ve altyazılı film ve dizi arşivi.",
-      "version": "1.0.35",
+      "version": "1.0.36",
       "author": "bigbull",
       "supportedTypes": [
         "movie",
         "tv"
       ],
       "filename": "https://raw.githubusercontent.com/F0Rextasy/bigbullapp-cs/master/nuvio/providers/liderfilm.js",
-      "enabled": true,
+      "enabled": false,
       "formats": [
         "m3u8"
       ],
@@ -3274,7 +3274,7 @@
     {
       "id": "popwatch",
       "name": "PopWatch",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "description": "Kendi scraper ağı (7 kaynak); film + dizi, SRT altyazı",
       "filename": "https://raw.githubusercontent.com/justemir84/nuvio-dexter-plugin/main/providers/popwatch.js",
       "supportedTypes": [
@@ -4125,6 +4125,27 @@
       "contentLanguage": [
         "en"
       ]
+    },
+    {
+      "id": "vidly",
+      "name": "Vidly",
+      "version": "1.0.0",
+      "description": "Vidly.pro Edge (TR dublaj tespiti) ve Zephyr (4K varyant) sunuculari; senkron TR altyazi",
+      "filename": "https://raw.githubusercontent.com/justemir84/nuvio-dexter-plugin/main/providers/vidly.js",
+      "supportedTypes": [
+        "movie",
+        "tv"
+      ],
+      "enabled": true,
+      "hasSettings": false,
+      "formats": [
+        "m3u8"
+      ],
+      "contentLanguage": [
+        "tr",
+        "en"
+      ],
+      "logo": "https://www.google.com/s2/favicons?domain=vidly.pro&sz=128"
     },
     {
       "id": "vidrift",
